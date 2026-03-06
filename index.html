@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Online Course Enrollment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Online Course Enrollment</h1>
+    </header>
+
+    <nav>
+        <a href="#">Home</a> | <a href="#">Courses</a> | <a href="#">About Us</a> | <a href="#">Contact</a>
+    </nav>
+
+    <section>
+        <h2>Enrollment Form</h2>
+        <form id="enrollmentForm" onsubmit="return validateForm(event)">
+
+            <div class="form-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" name="studentName" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course:</label>
+                <select id="course" name="course" onchange="courseSelectionChange()">
+                    <option value="">--Select a Course--</option>
+                    <option value="webdev">Web Development</option>
+                    <option value="dsa">Data Structures & Algorithms</option>
+                    <option value="android">Android Development</option>
+                </select>
+                <span id="courseFeedback" class="feedback"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Learning Mode:</label>
+                <input type="radio" id="modeOnline" name="learningMode" value="Online">
+                <label for="modeOnline">Online</label>
+                <input type="radio" id="modeOffline" name="learningMode" value="Offline">
+                <label for="modeOffline">Offline</label>
+            </div>
+
+            <div class="form-group">
+                <label>Extra Materials:</label>
+                <input type="checkbox" id="matBooks" name="extraMaterials" value="Books">
+                <label for="matBooks">Textbooks</label>
+                <input type="checkbox" id="matSoftware" name="extraMaterials" value="Software">
+                <label for="matSoftware">Software Licenses</label>
+            </div>
+
+            <div class="form-group">
+                <label for="remarks">Remarks:</label><br>
+                <textarea id="remarks" name="remarks" rows="4" cols="40" onmouseover="showGuidance()"
+                    onmouseout="hideGuidance()"></textarea>
+                <p id="textareaGuidance" class="guidance">Please mention any specific learning accommodations you might
+                    need.</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">Submit</button>
+                <button type="button" onclick="resetForm()">Reset</button>
+            </div>
+        </form>
+
+        <div id="successSection" style="display: none;">
+            <h3>Enrollment Successful!</h3>
+            <canvas id="successCanvas" width="200" height="100"></canvas>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Education Portal. All rights reserved.</p>
+    </footer>
+
+    <div id="helpBox" class="help-box">
+        Need Help? Chat with us!
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
